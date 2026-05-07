@@ -1,0 +1,54 @@
+{
+    "manifest_version":  3,
+    "name":  "X for Shipper",
+    "version":  "0.2.19",
+    "description":  "Filter, collapse, or highlight X/Twitter posts with shipper-friendly regex and pairing rules.",
+    "permissions":  [
+                        "storage"
+                    ],
+    "host_permissions":  [
+                             "*://x.com/*",
+                             "*://*.x.com/*",
+                             "*://twitter.com/*",
+                             "*://*.twitter.com/*"
+                         ],
+    "content_scripts":  [
+                            {
+                                "matches":  [
+                                                "*://x.com/*",
+                                                "*://*.x.com/*",
+                                                "*://twitter.com/*",
+                                                "*://*.twitter.com/*"
+                                            ],
+                                "js":  [
+                                           "src/content.js"
+                                       ],
+                                "css":  [
+                                            "src/content.css"
+                                        ],
+                                "run_at":  "document_start"
+                            }
+                        ],
+    "action":  {
+                   "default_title":  "X for Shipper",
+                   "default_popup":  "src/popup.html",
+                   "default_icon":  {
+                                        "16":  "icons/png/x-for-shipper-icon-16.png",
+                                        "32":  "icons/png/x-for-shipper-icon-32.png",
+                                        "48":  "icons/png/x-for-shipper-icon-48.png",
+                                        "96":  "icons/png/x-for-shipper-icon-96.png",
+                                        "128":  "icons/png/x-for-shipper-icon-128.png"
+                                    }
+               },
+    "options_ui":  {
+                       "page":  "src/options.html",
+                       "open_in_tab":  true
+                   },
+    "icons":  {
+                  "16":  "icons/png/x-for-shipper-icon-16.png",
+                  "32":  "icons/png/x-for-shipper-icon-32.png",
+                  "48":  "icons/png/x-for-shipper-icon-48.png",
+                  "96":  "icons/png/x-for-shipper-icon-96.png",
+                  "128":  "icons/png/x-for-shipper-icon-128.png"
+              }
+}

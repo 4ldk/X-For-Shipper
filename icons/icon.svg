@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="X for Shipper">
+  <defs>
+    <linearGradient id="heart" x1="20" y1="16" x2="108" y2="112" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fb7185"/>
+      <stop offset=".55" stop-color="#e11d48"/>
+      <stop offset="1" stop-color="#be123c"/>
+    </linearGradient>
+    <filter id="softShadow" x="-20%" y="-18%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="6" stdDeviation="5" flood-color="#0f172a" flood-opacity=".25"/>
+    </filter>
+  </defs>
+  <path
+    d="M64 116C38 94 16 77 16 50c0-17 13-30 30-30 8 0 15 4 18 11 3-7 10-11 18-11 17 0 30 13 30 30 0 27-22 44-48 66z"
+    fill="url(#heart)"
+    filter="url(#softShadow)"
+  />
+  <path
+    d="M28 30h20l16 22 16-22h20L75 64l27 35H82L64 75 46 99H26l27-35z"
+    fill="#ffffff"
+    stroke="#0f172a"
+    stroke-width="6"
+    stroke-linejoin="round"
+  />
+</svg>

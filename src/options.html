@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>X for Shipper Settings</title>
+    <link rel="stylesheet" href="options.css">
+  </head>
+  <body>
+    <main>
+      <header class="topbar">
+        <div>
+          <h1>X for Shipper</h1>
+          <p>カップリング条件でXの投稿に特殊処理をします。</p>
+        </div>
+        <div id="save-state" role="status" hidden></div>
+      </header>
+
+      <section class="panel">
+        <div class="section-heading">
+          <h2>カップリング設定</h2>
+          <p>二人の表記ゆれAND条件と、短縮名をつなげたカップリング名を自動生成します。</p>
+        </div>
+
+        <label class="field">
+          <span>ルール名</span>
+          <input id="pair-label" type="text" placeholder="たろはな">
+        </label>
+
+        <div class="people-grid">
+          <fieldset>
+            <legend>左側</legend>
+            <div class="person-tools">
+              <label class="field">
+                <span>保存した人物</span>
+                <select id="a-person-select">
+                  <option value="">人物を選択</option>
+                </select>
+              </label>
+              <div class="mini-button-row">
+                <button id="a-load-person" type="button" class="secondary">読み込み</button>
+                <button id="a-save-person" type="button" class="secondary">この人物を保存</button>
+              </div>
+            </div>
+            <label class="field">
+              <span>名前</span>
+              <input id="a-name" type="text" placeholder="田中太郎">
+            </label>
+            <label class="field">
+              <span>表記ゆれ</span>
+              <textarea id="a-variants" rows="5" placeholder="tnk&#10;tr&#10;tro&#10;田/中"></textarea>
+            </label>
+            <div class="mini-button-row">
+              <button id="a-copy-variants-to-shorts" type="button" class="secondary">表記ゆれから短縮名へコピー</button>
+              <button id="a-copy-shorts-to-variants" type="button" class="secondary">短縮名から表記ゆれへコピー</button>
+            </div>
+            <label class="field">
+              <span>カップリング用短縮名</span>
+              <textarea id="a-shorts" rows="4" placeholder="tn&#10;tr&#10;🌾&#10;たろ"></textarea>
+            </label>
+          </fieldset>
+
+          <fieldset>
+            <legend>右側</legend>
+            <div class="person-tools">
+              <label class="field">
+                <span>保存した人物</span>
+                <select id="b-person-select">
+                  <option value="">人物を選択</option>
+                </select>
+              </label>
+              <div class="mini-button-row">
+                <button id="b-load-person" type="button" class="secondary">読み込み</button>
+                <button id="b-save-person" type="button" class="secondary">この人物を保存</button>
+              </div>
+            </div>
+            <label class="field">
+              <span>名前</span>
+              <input id="b-name" type="text" placeholder="山田花子">
+            </label>
+            <label class="field">
+              <span>表記ゆれ</span>
+              <textarea id="b-variants" rows="5" placeholder="ymd&#10;hnk&#10;🌸&#10;山/田"></textarea>
+            </label>
+            <div class="mini-button-row">
+              <button id="b-copy-variants-to-shorts" type="button" class="secondary">表記ゆれから短縮名へコピー</button>
+              <button id="b-copy-shorts-to-variants" type="button" class="secondary">短縮名から表記ゆれへコピー</button>
+            </div>
+            <label class="field">
+              <span>カップリング用短縮名</span>
+              <textarea id="b-shorts" rows="4" placeholder="hn&#10;ym&#10;🌸&#10;はな"></textarea>
+            </label>
+          </fieldset>
+        </div>
+
+        <div class="checks">
+          <label><input id="match-names" type="checkbox" checked> 二人の表記ゆれグループが両方ある投稿</label>
+          <label><input id="match-forward" type="checkbox" checked> 左右そのままのカップリング名</label>
+          <label><input id="match-reverse" type="checkbox" checked> 左右を入れ替えたカップリング名</label>
+        </div>
+
+        <div class="rule-output-grid">
+          <label class="field">
+            <span>動作</span>
+            <select id="pair-action">
+              <option value="mute">非表示</option>
+              <option value="collapse">クリックで表示</option>
+              <option value="highlight">強調</option>
+            </select>
+          </label>
+          <label id="pair-highlight-color-field" class="field is-hidden" hidden>
+            <span>強調色</span>
+            <input id="highlight-color" type="color" value="#ff0000">
+          </label>
+        </div>
+
+        <div class="preview">
+          <h3>生成される正規表現</h3>
+          <dl>
+            <dt>追加される正規表現</dt>
+            <dd><code id="preview-combined">未入力</code></dd>
+            <dt>二人の表記ゆれAND</dt>
+            <dd><code id="preview-names">未入力</code></dd>
+            <dt>左右そのまま</dt>
+            <dd><code id="preview-forward">未入力</code></dd>
+            <dt>左右入れ替え</dt>
+            <dd><code id="preview-reverse">未入力</code></dd>
+          </dl>
+        </div>
+
+        <div class="button-row">
+          <button id="fill-sample" type="button" class="secondary">例を入力</button>
+          <button id="cancel-pair-edit" type="button" class="secondary" hidden>編集をキャンセル</button>
+          <button id="add-pair" type="button" class="primary">カップリング設定を追加</button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="section-heading">
+          <h2>保存済み人物</h2>
+          <p>人物ごとに名前、表記ゆれ、短縮名を保存できます。左側/右側の欄から読み込めます。</p>
+        </div>
+        <div id="people-list" class="people-list"></div>
+      </section>
+
+      <section class="panel">
+        <div class="section-heading">
+          <h2>直接正規表現ルール</h2>
+          <p>自由な正規表現も追加できます。フラグは i, m, s, u のみ使います。</p>
+        </div>
+
+        <div class="regex-grid">
+          <label class="field">
+            <span>ルール名</span>
+            <input id="regex-label" type="text" placeholder="たろはな直接指定">
+          </label>
+          <label class="field compact">
+            <span>動作</span>
+            <select id="regex-action">
+              <option value="mute">非表示</option>
+              <option value="collapse">クリックで表示</option>
+              <option value="highlight">強調</option>
+            </select>
+          </label>
+          <label id="regex-highlight-color-field" class="field compact is-hidden" hidden>
+            <span>強調色</span>
+            <input id="regex-highlight-color" type="color" value="#ff0000">
+          </label>
+          <label class="field compact">
+            <span>フラグ</span>
+            <input id="regex-flags" type="text" value="iu" spellcheck="false">
+          </label>
+        </div>
+        <label class="field">
+          <span>正規表現</span>
+          <textarea id="regex-pattern" rows="4" spellcheck="false" placeholder="(?=[\s\S]*(?:tnk|tr|tro|田/中))(?=[\s\S]*(?:ymd|hnk|🌸|山/田))"></textarea>
+        </label>
+        <div class="button-row">
+          <button id="cancel-regex-edit" type="button" class="secondary" hidden>編集をキャンセル</button>
+          <button id="add-regex" type="button" class="primary">正規表現ルールを追加</button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="section-heading">
+          <h2>テスト</h2>
+          <p>投稿本文を貼ると、保存済みルールと作成中のカップリング条件で判定します。</p>
+        </div>
+        <label class="field">
+          <span>テストする投稿本文</span>
+          <textarea id="test-text" rows="5" placeholder="tnkと山/田の話"></textarea>
+        </label>
+        <div id="test-result" class="test-result">未入力</div>
+      </section>
+
+      <section class="panel">
+        <div class="section-heading">
+          <h2>保存済みルール</h2>
+          <p>チェックを外すと一時停止、編集で内容変更、削除で完全に消えます。</p>
+        </div>
+        <div id="rules-list" class="rules-list"></div>
+      </section>
+    </main>
+    <script src="options.js"></script>
+  </body>
+</html>

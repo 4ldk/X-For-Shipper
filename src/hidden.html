@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>X for Shipper Hidden Posts</title>
+    <link rel="stylesheet" href="options.css">
+  </head>
+  <body>
+    <main>
+      <header class="topbar">
+        <div>
+          <h1>個別ミュートの管理</h1>
+          <p>三点メニューから個別に隠した投稿を管理します。解除するとその投稿は再び表示されます。</p>
+        </div>
+        <div id="save-state" role="status" hidden></div>
+      </header>
+
+      <section class="panel">
+        <div class="section-heading">
+          <h2>保存期間</h2>
+          <p>期限切れの投稿は、この画面やXのページを開いたタイミングで自動的に整理されます。</p>
+        </div>
+        <div class="hidden-settings-grid">
+          <label class="field compact">
+            <span>自動解除までの日数</span>
+            <input id="hidden-ttl-days" type="number" min="1" max="3650" step="1" value="14">
+          </label>
+          <div class="hidden-actions">
+            <p id="hidden-count">個別ミュート: 0件</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="section-heading">
+          <h2>個別ミュートした投稿</h2>
+          <p>間違って隠した投稿は、ここから個別に解除できます。</p>
+        </div>
+        <div id="hidden-list" class="hidden-list"></div>
+      </section>
+    </main>
+    <script src="hidden.js"></script>
+  </body>
+</html>

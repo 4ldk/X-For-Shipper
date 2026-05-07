@@ -1,0 +1,380 @@
+:root {
+  color-scheme: light dark;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 15px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.is-hidden {
+  display: none !important;
+}
+
+body {
+  margin: 0;
+  color: CanvasText;
+  background:
+    linear-gradient(180deg, color-mix(in srgb, #0f766e 10%, Canvas), Canvas 260px);
+}
+
+main {
+  width: min(1080px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 28px 0 48px;
+}
+
+h1,
+h2,
+h3,
+p,
+dl {
+  margin: 0;
+}
+
+.topbar {
+  align-items: end;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.topbar h1 {
+  font-size: 28px;
+  letter-spacing: 0;
+}
+
+.topbar p,
+.section-heading p {
+  color: color-mix(in srgb, CanvasText 70%, Canvas);
+  line-height: 1.55;
+}
+
+#save-state {
+  border: 1px solid color-mix(in srgb, CanvasText 18%, Canvas);
+  border-radius: 6px;
+  min-width: 120px;
+  padding: 8px 10px;
+  text-align: center;
+  color: color-mix(in srgb, CanvasText 72%, Canvas);
+  background: color-mix(in srgb, Canvas 82%, CanvasText);
+}
+
+.panel {
+  border: 1px solid color-mix(in srgb, CanvasText 16%, Canvas);
+  border-radius: 8px;
+  margin-top: 14px;
+  padding: 18px;
+  background: color-mix(in srgb, Canvas 94%, CanvasText);
+}
+
+.section-heading {
+  display: grid;
+  gap: 4px;
+  margin-bottom: 16px;
+}
+
+.section-heading h2 {
+  font-size: 20px;
+}
+
+.people-grid,
+.regex-grid,
+.rule-output-grid,
+.hidden-settings-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+fieldset {
+  border: 1px solid color-mix(in srgb, CanvasText 16%, Canvas);
+  border-radius: 8px;
+  margin: 0;
+  padding: 14px;
+}
+
+legend {
+  padding: 0 6px;
+  font-weight: 750;
+}
+
+.field {
+  display: grid;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.field:first-child {
+  margin-top: 0;
+}
+
+.field span {
+  font-weight: 700;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  border: 1px solid color-mix(in srgb, CanvasText 22%, Canvas);
+  border-radius: 6px;
+  padding: 9px 10px;
+  color: CanvasText;
+  background: Canvas;
+  font: inherit;
+}
+
+input[type="color"] {
+  min-height: 42px;
+  padding: 4px 6px;
+}
+
+textarea {
+  min-height: 88px;
+  resize: vertical;
+}
+
+.compact {
+  max-width: 160px;
+}
+
+.checks {
+  display: grid;
+  gap: 8px;
+  margin: 16px 0;
+}
+
+.checks label {
+  align-items: center;
+  display: flex;
+  gap: 8px;
+}
+
+.checks input {
+  width: auto;
+}
+
+.preview {
+  border: 1px solid color-mix(in srgb, #b45309 24%, Canvas);
+  border-radius: 8px;
+  padding: 14px;
+  background: color-mix(in srgb, #b45309 7%, Canvas);
+}
+
+.preview h3 {
+  font-size: 16px;
+  margin-bottom: 10px;
+}
+
+dt {
+  margin-top: 10px;
+  font-weight: 750;
+}
+
+dt:first-child {
+  margin-top: 0;
+}
+
+dd {
+  margin: 4px 0 0;
+}
+
+code {
+  display: block;
+  overflow-wrap: anywhere;
+  border-radius: 6px;
+  padding: 8px;
+  color: color-mix(in srgb, CanvasText 90%, Canvas);
+  background: color-mix(in srgb, CanvasText 8%, Canvas);
+  font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+  line-height: 1.45;
+  white-space: pre-wrap;
+}
+
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: flex-end;
+  margin-top: 16px;
+}
+
+.hidden-actions {
+  align-content: end;
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: flex-end;
+}
+
+.link-button {
+  align-items: center;
+  border-radius: 6px;
+  display: inline-flex;
+  font: inherit;
+  font-weight: 750;
+  min-height: 38px;
+  padding: 0 14px;
+  text-decoration: none;
+}
+
+.mini-button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.person-tools {
+  border-bottom: 1px solid color-mix(in srgb, CanvasText 12%, Canvas);
+  margin-bottom: 14px;
+  padding-bottom: 14px;
+}
+
+button {
+  border: 0;
+  border-radius: 6px;
+  min-height: 38px;
+  padding: 0 14px;
+  color: white;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 750;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.primary {
+  background: #0f766e;
+}
+
+.secondary {
+  color: CanvasText;
+  background: color-mix(in srgb, CanvasText 12%, Canvas);
+}
+
+.danger {
+  background: #9f1239;
+}
+
+.test-result {
+  border-radius: 8px;
+  margin-top: 12px;
+  padding: 12px;
+  background: color-mix(in srgb, CanvasText 7%, Canvas);
+  line-height: 1.55;
+}
+
+.test-result.match {
+  background: color-mix(in srgb, #9f1239 14%, Canvas);
+}
+
+.rules-list,
+.people-list,
+.hidden-list {
+  display: grid;
+  gap: 10px;
+}
+
+.rule-card,
+.person-card,
+.hidden-card {
+  border: 1px solid color-mix(in srgb, CanvasText 14%, Canvas);
+  border-radius: 8px;
+  padding: 12px;
+  background: Canvas;
+}
+
+.rule-card header,
+.person-card header,
+.hidden-card header {
+  align-items: center;
+  display: flex;
+  gap: 12px;
+  justify-content: space-between;
+}
+
+.rule-card h3,
+.person-card h3,
+.hidden-card h3 {
+  font-size: 16px;
+}
+
+.rule-meta {
+  color: color-mix(in srgb, CanvasText 68%, Canvas);
+  font-size: 13px;
+  margin-top: 2px;
+}
+
+.rule-actions {
+  align-items: center;
+  display: flex;
+  flex: 0 0 auto;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.rule-actions label {
+  align-items: center;
+  display: flex;
+  gap: 6px;
+}
+
+.rule-actions input {
+  width: auto;
+}
+
+.rule-card code,
+.person-card code {
+  margin-top: 10px;
+}
+
+.hidden-text {
+  color: color-mix(in srgb, CanvasText 82%, Canvas);
+  line-height: 1.5;
+  margin-top: 10px;
+  overflow-wrap: anywhere;
+}
+
+.empty {
+  color: color-mix(in srgb, CanvasText 68%, Canvas);
+}
+
+@media (max-width: 760px) {
+  main {
+    width: min(100% - 20px, 1080px);
+    padding-top: 18px;
+  }
+
+  .topbar,
+  .people-grid,
+  .regex-grid,
+  .rule-output-grid,
+  .hidden-settings-grid {
+    grid-template-columns: 1fr;
+    align-items: stretch;
+    display: grid;
+  }
+
+  .compact {
+    max-width: none;
+  }
+
+  .rule-card header,
+  .person-card header,
+  .hidden-card header {
+    align-items: stretch;
+    flex-direction: column;
+  }
+}
